@@ -1,0 +1,11 @@
+{
+  "name": "product-image-studio",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --use-system-ca --dns-result-order=ipv4first server.mjs"
+  },
+  "dependencies": {
+    "heic-to": "1.6.7"
+  }
+}
