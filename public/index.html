@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="上传商品照，生成可下载的商品场景图。">
+  <title>商品图工作室</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">✳</span> 商品图工作室</div>
+  </header>
+  <main class="layout">
+    <header class="intro">
+      <h1>商品图生成</h1>
+      <p>上传一张商品照，生成展示图与使用场景图。</p>
+    </header>
+    <div class="studio">
+      <form id="generator" class="panel controls">
+        <h2>生成设置</h2>
+        <fieldset id="controls">
+          <div class="section">
+            <label class="label" for="photo">商品照片</label>
+            <label class="drop" id="drop" for="photo">
+              <input id="photo" type="file" accept="image/*,.heic,.heif">
+              <img id="preview" alt="" hidden>
+              <span id="placeholder" aria-hidden="true">＋</span>
+              <span class="upload-text"><strong id="filename">选择或拖入一张照片</strong><small id="filesize">支持 JPG、PNG、WebP、HEIC</small></span>
+            </label>
+            <p class="small" id="photo-status" role="status">上传前自动压缩至 3 MB 以内</p>
+          </div>
+          <div class="section">
+            <label class="label" for="ratio">图片比例</label>
+            <select id="ratio" name="ratio">
+              <option>1:1</option><option>3:4</option><option>4:3</option><option>2:3</option><option>3:2</option><option>16:9</option><option>9:16</option>
+            </select>
+          </div>
+          <div class="section">
+            <label class="label" for="scene">场景类型</label>
+            <select id="scene" name="scene">
+              <option>两种都要</option><option>纯商品展示场景</option><option>人机交互场景</option>
+            </select>
+          </div>
+          <fieldset class="section">
+            <legend class="label">生成数量</legend>
+            <div class="segments">
+              <label><input type="radio" name="count" value="1"><span>1 张</span></label>
+              <label><input type="radio" name="count" value="2" checked><span>2 张</span></label>
+              <label><input type="radio" name="count" value="3"><span>3 张</span></label>
+              <label><input type="radio" name="count" value="4"><span>4 张</span></label>
+            </div>
+          </fieldset>
+          <div class="section">
+            <label class="label" for="note">补充要求 <small>选填</small></label>
+            <textarea id="note" name="note" rows="2" maxlength="500" placeholder="例如：柔和自然光，浅灰背景"></textarea>
+          </div>
+          <button id="submit" type="submit">✦　生成</button>
+        </fieldset>
+      </form>
+      <section class="panel work" aria-labelledby="work-title">
+        <div class="work-header"><h2 id="work-title">工作台</h2><span id="work-status">等待生成</span></div>
+        <div id="empty" class="empty">
+          <div class="empty-art" aria-hidden="true"><div class="frame frame-back"></div><div class="frame frame-front"><span>✦</span></div></div>
+          <strong>商品图将在这里出现</strong>
+          <p>选择商品照片和参数后，点击「生成」。</p>
+        </div>
+        <div id="conversation" aria-label="生成记录"></div>
+      </section>
+    </div>
+  </main>
+  <template id="turn">
+    <article class="turn">
+      <div class="request"></div>
+      <div class="assistant">
+        <span class="agent-mark" aria-hidden="true">✳</span>
+        <div class="response">
+          <h3>商品图 Agent</h3>
+          <p class="status" role="status"></p>
+          <details class="history"><summary>查看工作流步骤</summary><ol class="steps"></ol></details>
+          <details class="chat" hidden><summary>查看 Agent 回复</summary><p class="reply"></p></details>
+          <div class="gallery"></div>
+        </div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
